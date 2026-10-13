@@ -1,0 +1,11 @@
+div.nota
+  .nota-header
+    span.nota-icono 📝
+    span.nota-id ##{tarea.id}
+  .nota-body
+    p.nota-titulo= tarea.titulo
+  .nota-footer
+    if tarea.completado
+      span.badge.completada ✅ Completada
+    else
+      span.badge.pendiente ⏳ Pendiente
