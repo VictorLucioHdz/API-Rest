@@ -49,7 +49,18 @@ router.get('/', (req, res) => {
   res.status(200).json(tareas);
 });
 
-
+/**
+ * Obtiene una tarea específica por su ID.
+ * 
+ * @name ObtenerTareaPorId
+ * @function
+ * @global
+ * @param {Object} req - Objeto de la petición HTTP de Express.
+ * @param {Object} req.params - Parámetros recibidos en la URL.
+ * @param {number} req.params.id - Identificador único de la tarea.
+ * @param {Object} res - Objeto de la respuesta HTTP de Express.
+ * @returns {Object} JSON con los datos de la tarea encontrada o un mensaje de error 404.
+ */
 router.get('/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const tarea = tareas.find(t => t.id === id);
@@ -58,6 +69,19 @@ router.get('/:id', (req, res) => {
   res.status(200).json(tarea);
 });
 
+/**
+ * Crea una nueva tarea en el sistema.
+ * 
+ * @name CrearTarea
+ * @function
+ * @global
+ * @param {Object} req - Objeto de la petición HTTP de Express.
+ * @param {Object} req.bodyValidado - Datos del cuerpo de la petición ya validados por Joi.
+ * @param {string} req.bodyValidado.titulo - Título obligatorio de la tarea.
+ * @param {string} [req.bodyValidado.descripcion] - Descripción opcional de la tarea.
+ * @param {Object} res - Objeto de la respuesta HTTP de Express.
+ * @returns {Object} JSON con el objeto de la nueva tarea creada y código 201.
+ */
 router.post('/', validar(esquemaCrear), (req, res) => {
   const nuevaTarea = {
     id: tareas.length ? tareas[tareas.length - 1].id + 1 : 1,

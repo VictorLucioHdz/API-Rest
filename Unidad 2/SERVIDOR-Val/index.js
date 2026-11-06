@@ -3,12 +3,29 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const cors    = require('cors');
 const routerTareas = require('./Router/router');
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsDoc = require('swagger-jsdoc');
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 app.use(express.static(path.join(__dirname, 'public')));
 
+const swaggerOptions = {
+  definition: { openapi: '3.0.0', 
+     info: 
+      { title: 'API de Tareas', 
+        version: '1.0.0', 
+        description: 'API para gestionar tareas' 
+      }, 
+      servers: 
+      [ { url: 'http://localhost:3000' } ]
+     }, apis: [path.join(__dirname, 'Router', 'router.js') ]};
+    
+
+
+const swaggerDocs = swaggerJsDoc(swaggerOptions);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerJsDoc(swaggerOptions)));
 
 app.use((req, res, next) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);

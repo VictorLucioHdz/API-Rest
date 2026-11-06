@@ -49,7 +49,51 @@ router.get('/', (req, res) => {
   res.status(200).json(tareas);
 });
 
-
+/**
+ * @swagger
+ * /{id}:
+ *   get:
+ *     summary: Obtener una tarea por ID
+ *     description: Busca y devuelve una tarea específica según su ID único.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: ID numérico de la tarea a buscar.
+ *         schema:
+ *           type: integer
+ *           example: 1
+ *     responses:
+ *       200:
+ *         description: Tarea encontrada exitosamente.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: integer
+ *                   example: 1
+ *                 titulo:
+ *                   type: string
+ *                   example: "Terminar Servidor de Tareas"
+ *                 descripcion:
+ *                   type: string
+ *                   example: "Acabar la doumentación y pruebas del servidor de tareas."
+ *                 completado:
+ *                   type: boolean
+ *                   example: false
+ *       404:
+ *         description: Tarea no encontrada.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Tarea no encontrada."
+ */
 router.get('/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const tarea = tareas.find(t => t.id === id);
