@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Chat WebSocket</title>
+  </head>
+  <body>
+    <h3>Chat WebSocket</h3>
+    <textarea id="chat" rows="10" cols="40" readonly></textarea><br />
+    <input id="mensaje" type="text" />
+    <button onclick="enviar()">Enviar</button>
+
+    <script>
+      const chat = document.getElementById("chat");
+      const input = document.getElementById("mensaje");
+      const socket = new WebSocket("ws://192.168.168.236:8080");
+
+      socket.addEventListener("open", () => {
+        socket.send("Hello Server!");
+      });
+
+      socket.addEventListener("message", (event) => {
+        chat.value += event.data + "\n";
+      });
+
+      function enviar() {
+        socket.send(input.value);
+        input.value = "";
+      }
+    </script>
+  </body>
+</html>
